@@ -5,6 +5,11 @@ type Props = {
   onRetry?: () => void;
 };
 
+const base =
+  process.env.NODE_ENV === "production"
+    ? "/from-me-with-love"
+    : "";
+
 export default function EndingScreen({
   type,
   onRetry,
@@ -15,7 +20,7 @@ export default function EndingScreen({
         <div className="max-w-3xl text-center">
 
           <img
-            src="/yes.jpg"
+            src={`${base}/yes.jpg`}
             alt=""
             className="
               mx-auto
@@ -30,13 +35,23 @@ export default function EndingScreen({
             ❤️
           </h1>
 
-          <p className="text-3xl font-light">
+          <p className="text-4xl font-light leading-relaxed">
+            Я очень надеялась,
+            что ты нажмёшь именно сюда.
+          </p>
+
+          <p className="mt-6 text-xl text-neutral-600">
             Тогда увидимся в четверг.
           </p>
 
-          <p className="mt-4 text-xl text-neutral-600">
-            Буду ждать тебя у дома в 18:00
+          <p className="mt-2 text-xl text-neutral-600">
+            В 18:00 я буду ждать тебя у дома.
           </p>
+
+          <p className="mt-6 text-lg text-neutral-500">
+            И обещаю сделать этот вечер особенным ✨
+          </p>
+
         </div>
       </main>
     );
@@ -47,7 +62,7 @@ export default function EndingScreen({
       <div className="max-w-3xl text-center">
 
         <img
-          src="/no.jpg"
+          src={`${base}/no.jpg`}
           alt=""
           className="
             mx-auto
@@ -62,8 +77,13 @@ export default function EndingScreen({
           😔
         </h1>
 
-        <p className="text-3xl font-light">
-          Очень жаль.
+        <p className="text-3xl font-light leading-relaxed">
+          Мне кажется,
+          этот вариант ответа работает неправильно.
+        </p>
+
+        <p className="mt-4 text-xl text-neutral-500">
+          Попробуем ещё раз?
         </p>
 
         <button
@@ -77,9 +97,10 @@ export default function EndingScreen({
             text-lg
             hover:scale-105
             transition
+            shadow-md
           "
         >
-          Передумать ❤️
+          ❤️ Ладно, давай ещё раз
         </button>
 
       </div>
