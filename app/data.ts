@@ -1,3 +1,8 @@
+const base =
+  process.env.NODE_ENV === "production"
+    ? "/from-me-with-love"
+    : "";
+
 export const slides = [
   {
     type: "intro",
@@ -20,7 +25,7 @@ export const slides = [
 
   {
     type: "photo",
-    image: "/spb.jpg",
+    image: `${base}/spb.jpg`,
     caption: "Санкт-Петербург всегда казался мне особенным городом.",
     lines: [
       "Иногда хочется остановить время.",
@@ -32,7 +37,7 @@ export const slides = [
 
   {
     type: "photo",
-    image: "/tigerlily.jpg",
+    image: `${base}/tigerlily.jpg`,
     caption: "Tiger Lily в Пассаже.",
     lines: [
       "Поэтому я решил не придумывать сложных слов.",
